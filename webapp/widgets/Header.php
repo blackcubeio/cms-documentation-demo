@@ -35,41 +35,31 @@ class Header extends Widget
     public function run()
     {
         Yii::debug('Trace: '.__METHOD__, __METHOD__);
+        $language = $this->element->languageId ?? Yii::$app->language;
+        $homes = Node::find()
+            ->andWhere([
+                'level' => 2,
+            ])
+            ->andWhere(
+                ['in', 'languageId', ['fr', 'en']]
+            )
+            ->limit(2)
+            ->all();
+        foreach($homes as $home) {
+            if ($home->languageId === $language) {
+                $homeCurrentRoute = $home->getRoute();
+            } else {
+                $homeAlternateRoute = $home->getRoute();
+            }
+        }
         $hero = $this->element?->getBlocs()
             ->andWhere(['blocTypeId' => 1])
             ->one();
-        $language = $this->element->languageId ?? Yii::$app->language;
         $altLanguage = ($language === 'fr') ? 'en' : 'fr';
         $route = $this->element->getRoute();
         $altRoute = $hero?->lang;
-        if ($altRoute !== null) {
-            $homes = Node::find()
-                ->andWhere([
-                    'level' => 2,
-                ])
-                ->andWhere(
-                    ['in', 'languageId', ['fr', 'en']]
-                )
-                ->limit(2)
-                ->all();
-            foreach($homes as $home) {
-                if ($home->languageId === $language) {
-                    $homeCurrentRoute = $home->getRoute();
-                } else {
-                    $homeAlternateRoute = $home->getRoute();
-                }
-            }
-            if($altRoute === null) {
-                $altRoute = $homeAlternateRoute;
-            }
-        } else {
-            $home = Node::find()
-                ->andWhere([
-                    'level' => 2,
-                    'languageId' => $language
-                ])
-                ->one();
-            $homeCurrentRoute = $home?->getRoute();
+        if ($altRoute === null || empty($altRoute)) {
+            $altRoute = $homeAlternateRoute;
         }
 
         $menu = Menu::find()
