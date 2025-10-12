@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+
+
+/* Définir les chemins de contenu */
+@source "../app/**/*.{html,ts}";
+@source "../../../../views/**/*.php";
+@source "../../../../widgets/views/*.php";
+
+/* Configuration du thème */
+@theme {
+    /* Famille de polices */
+    --font-family-sans: Inter, sans-serif;
+
+    /* Couleurs primaires */
+    --color-primary-50: #eff6ff;
+    --color-primary-100: #dbeafe;
+    --color-primary-200: #bfdbfe;
+    --color-primary-300: #93c5fd;
+    --color-primary-400: #60a5fa;
+    --color-primary-500: #3b82f6;
+    --color-primary-600: #2563eb;
+    --color-primary-700: #1d4ed8;
+    --color-primary-800: #1e40af;
+    --color-primary-900: #1e3a8a;
+    --color-primary: var(--color-primary-500);
+
+    /* Couleurs secondaires */
+    --color-secondary-50: #f9fafb;
+    --color-secondary-100: #f3f4f6;
+    --color-secondary-200: #e5e7eb;
+    --color-secondary-300: #d1d5db;
+    --color-secondary-400: #9ca3af;
+    --color-secondary-500: #6b7280;
+    --color-secondary-600: #4b5563;
+    --color-secondary-700: #374151;
+    --color-secondary-800: #1f2937;
+    --color-secondary-900: #111827;
+    --color-secondary: var(--color-secondary-500);
+
+    /* Couleurs accent */
+    --color-accent: #0f0f0f;
+    --color-accent-light: #1a1a1a;
+}
+
+pre[class*='language-'] {
+    color: theme('colors.slate.50');
+}
+
+.token.tag,
+.token.class-name,
+.token.selector,
+.token.selector .class,
+.token.selector.class,
+.token.function {
+    color: theme('colors.pink.400');
+}
+
+.token.attr-name,
+.token.keyword,
+.token.rule,
+.token.pseudo-class,
+.token.important {
+    color: theme('colors.slate.300');
+}
+
+.token.module {
+    color: theme('colors.pink.400');
+}
+
+.token.attr-value,
+.token.class,
+.token.string,
+.token.property {
+    color: theme('colors.sky.300');
+}
+
+.token.punctuation,
+.token.attr-equals {
+    color: theme('colors.slate.500');
+}
+
+.token.unit,
+.language-css .token.function {
+    color: theme('colors.teal.200');
+}
+
+.token.comment,
+.token.operator,
+.token.combinator {
+    color: theme('colors.slate.400');
+}
+
+.content p {
+    @apply my-2;
+}
+.content ul, .content ol {
+    @apply list-disc list-inside space-y-2 ml-4;
+}

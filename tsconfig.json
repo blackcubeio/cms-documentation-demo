@@ -1,0 +1,27 @@
+{
+    "compilerOptions": {
+        "esModuleInterop": true,
+        "importHelpers": true,
+        "lib": ["esnext","dom"],
+        "module": "esnext",
+        "moduleResolution": "node",
+        "noImplicitAny": true,
+        "resolveJsonModule": true,
+        "sourceMap": true,
+        "skipLibCheck": true,
+        "target": "es2017",
+        "types": [
+            "aurelia"
+        ]
+    },
+    "include": [
+        "webapp/assets/webpack/src/**/*"
+    ],
+    "exclude": [
+        "node_modules",
+        "vendor"
+    ],
+    "files": [
+        "webapp/assets/webpack/src/resource.d.ts"
+    ]
+}

@@ -1,0 +1,15 @@
+{
+  "manifest": {
+    "js": "js/manifest.3b270869.js"
+  },
+  "main": {
+    "css": "css/main.d14efc98.css",
+    "js": "js/main.d14efc98.js"
+  },
+  "app": {
+    "js": "js/app.9645b514.js"
+  },
+  "vendors": {
+    "js": "js/vendors.9c5cb4d7.js"
+  }
+}

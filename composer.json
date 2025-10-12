@@ -1,0 +1,65 @@
+{
+    "name": "blackcube/documentation",
+    "description": "Blackcube Documentation",
+    "keywords": ["Blackcube"],
+    "homepage": "https://documentatio.blackcube.io",
+    "type": "project",
+    "license": "proprietary",
+    "support": {
+    },
+    "authors": [
+        {
+            "name": "Philippe Gaultier",
+            "email": "pgaultier@gmail.com"
+        }
+    ],
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://asset-packagist.org"
+        }
+    ],
+    "require": {
+        "php": ">=8.3",
+        "ext-intl": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "ext-gd": "*",
+        "blackcube/core": "^3.6",
+        "blackcube/admin": "^3.6",
+        "vlucas/phpdotenv": "~5.0",
+        "yiisoft/yii2": "~2.0",
+        "yiisoft/yii2-redis": "~2.0",
+        "league/flysystem-aws-s3-v3": "^2.5",
+        "league/flysystem-async-aws-s3": "^2.5",
+        "blackcube/powshield": "^1.0",
+        "gnello/php-mattermost-driver": "^2.18",
+        "mailjet/mailjet-apiv3-php": "^1.6",
+        "stripe/stripe-php": "^18.0"
+    },
+    "require-dev" : {
+        "yiisoft/yii2-debug":"~2.0",
+        "yiisoft/yii2-gii":"~2.0"
+    },
+    "config": {
+        "process-timeout": 1800,
+        "allow-plugins": {
+            "yiisoft/yii2-composer": true
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "console\\": "console",
+            "app\\": "common",
+            "webapp\\": "webapp"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+        }
+    },
+    "scripts": {
+        "post-install-cmd": [
+        ]
+    }
+}

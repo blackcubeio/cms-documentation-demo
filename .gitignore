@@ -1,0 +1,47 @@
+## Editors - OS
+.idea
+.DS_Store
+Thumbs.db
+*.iml
+## builders
+bower_components
+node_modules
+
+## Environment params
+.env
+
+## Yii directories
+www/assets/*
+www/cache/*
+console/runtime/*
+webapp/runtime/*
+common/runtime/*
+data/medias/*
+vendor/*
+www/bloc/*
+www/data/*
+
+## Angular directories
+webapp/assets/angular/sources/app/generated
+webapp/assets/angular/sources/vendor
+webapp/assets/angular/build
+
+## Disallow config stuff in git
+common/config/*-dev.php
+
+## Data source
+protected/sources
+
+## Resources
+www/resources/*
+www/resources/media/*
+
+## Do not save symbolic link
+www/ma-cagnotte
+
+## Keep clean tests dir
+tests/codeception/_output/*
+tests/codeception/_support/*
+
+## Force files to keep
+!.gitkeep
