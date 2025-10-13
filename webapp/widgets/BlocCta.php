@@ -36,7 +36,7 @@ class BlocCta extends Widget
         Yii::debug('Trace: '.__METHOD__, __METHOD__);
 
         $view = 'bloc_cta';
-        if ($this->type !== '') {
+        if ($this->type !== null && trim($this->type) !== '') {
             $view .= '_'.$this->type;
         }
         return $this->render($view, [
