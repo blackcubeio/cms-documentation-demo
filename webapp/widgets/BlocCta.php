@@ -26,6 +26,7 @@ use Yii;
 class BlocCta extends Widget
 {
 
+    public $type = '';
     public $bloc;
     /**
      * {@inheritDoc}
@@ -34,7 +35,11 @@ class BlocCta extends Widget
     {
         Yii::debug('Trace: '.__METHOD__, __METHOD__);
 
-        return $this->render('bloc_cta', [
+        $view = 'bloc_cta';
+        if ($this->type !== '') {
+            $view .= '_'.$this->type;
+        }
+        return $this->render($view, [
             'bloc' => $this->bloc,
         ]);
     }

@@ -28,6 +28,7 @@ use Yii;
 class Blocs extends Widget
 {
 
+    public $type;
     public array $blocs = [];
 
     /**
@@ -40,10 +41,14 @@ class Blocs extends Widget
         foreach($this->blocs as $bloc) {
             if ($bloc instanceof Bloc) {
                 $widgetClass = $this->mapWidget($bloc);
+                $config = [
+                    'bloc' => $bloc
+                ];
+                if ($widgetClass === BlocCta::class) {
+                    $config['type'] = $this->type;
+                }
                 if($widgetClass !== null) {
-                    $html .= $widgetClass::widget([
-                        'bloc' => $bloc
-                    ]);
+                    $html .= $widgetClass::widget($config);
                 }
             } elseif (is_array($bloc) && !empty($bloc)) {
                 $widgetClass = $this->mapWidget($bloc[0]);
