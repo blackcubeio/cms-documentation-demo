@@ -12,6 +12,7 @@
 
 namespace webapp\widgets;
 
+use app\helpers\Parameters;
 use blackcube\core\models\Bloc;
 use yii\base\Widget;
 use Yii;
@@ -59,21 +60,21 @@ class Blocs extends Widget
 
     private function mapWidget($bloc) {
         switch($bloc->blocTypeId) {
-            case 1:
+            case Parameters::get('BLOC', 'HERO'):
                 return BlocHero::class;
-            case 2:
+            case Parameters::get('BLOC', 'TITLE'):
                 return BlocTitle::class;
-            case 3:
+            case Parameters::get('BLOC', 'CONTENT'):
                 return BlocContent::class;
-            case 4:
+            case Parameters::get('BLOC', 'CODE'):
                 return BlocCode::class;
-            case 5:
+            case Parameters::get('BLOC', 'INFO'):
                 return BlocInfo::class;
-            case 6:
+            case Parameters::get('BLOC', 'FEATURE'):
                 return SectionFeatures::class;
-            case 7:
+            case Parameters::get('BLOC', 'CTA'):
                 return BlocCta::class;
-            case 8:
+            case Parameters::get('BLOC', 'CARD'):
                 return BlocCard::class;
             default:
                 return null;

@@ -117,17 +117,19 @@ class CmsController extends BlackcubeController
         try {
             Yii::debug('Trace :'.__METHOD__, __METHOD__);
             Yii::$app->language = $this->element->languageId;
+            $heroBlocTypeId = Parameters::get('BLOC', 'HERO');
             $hero = $this->element->getBlocs()
-                ->andWhere(['blocTypeId' => 1])
+                ->andWhere(['blocTypeId' => $heroBlocTypeId])
                 ->one();
             $blocs = $this->element->getBlocs()
-                ->andWhere(['!=', 'blocTypeId', 1])
+                ->andWhere(['!=', 'blocTypeId', $heroBlocTypeId])
                 ->all();
 
+            $featureBlocTypeId = Parameters::get('BLOC', 'FEATURE');
             return $this->render('home', [
                 'element' => $this->element,
                 'hero' => $hero,
-                'blocs' => CmsHelper::groupBlocs($blocs, [6]),
+                'blocs' => CmsHelper::groupBlocs($blocs, [$featureBlocTypeId]),
             ]);
         } catch (Exception $e) {
             Yii::error($e->getMessage(), __METHOD__);
@@ -144,17 +146,19 @@ class CmsController extends BlackcubeController
         try {
             Yii::debug('Trace :'.__METHOD__, __METHOD__);
             Yii::$app->language = $this->element->languageId;
+            $heroBlocTypeId = Parameters::get('BLOC', 'HERO');
             $hero = $this->element->getBlocs()
-                ->andWhere(['blocTypeId' => 1])
+                ->andWhere(['blocTypeId' => $heroBlocTypeId])
                 ->one();
             $blocs = $this->element->getBlocs()
-                ->andWhere(['!=', 'blocTypeId', 1])
+                ->andWhere(['!=', 'blocTypeId', $heroBlocTypeId])
                 ->all();
 
+            $featureBlocTypeId = Parameters::get('BLOC', 'FEATURE');
             return $this->render('documentation', [
                 'element' => $this->element,
                 'hero' => $hero,
-                'blocs' => CmsHelper::groupBlocs($blocs, [6]),
+                'blocs' => CmsHelper::groupBlocs($blocs, [$featureBlocTypeId]),
             ]);
         } catch (Exception $e) {
             Yii::error($e->getMessage(), __METHOD__);
@@ -171,14 +175,17 @@ class CmsController extends BlackcubeController
         try {
             Yii::debug('Trace :'.__METHOD__, __METHOD__);
             Yii::$app->language = $this->element->languageId;
+            $heroBlocTypeId = Parameters::get('BLOC', 'HERO');
+            $contactBlocTypeId = Parameters::get('BLOC', 'HERO');
+            $featureBlocTypeId = Parameters::get('BLOC', 'FEATURE');
             $hero = $this->element->getBlocs()
-                ->andWhere(['blocTypeId' => 1])
+                ->andWhere(['blocTypeId' => $heroBlocTypeId])
                 ->one();
             $contact = $this->element->getBlocs()
-                ->andWhere(['blocTypeId' => 9])
+                ->andWhere(['blocTypeId' => $contactBlocTypeId])
                 ->one();
             $blocs = $this->element->getBlocs()
-                ->andWhere(['not in', 'blocTypeId', [1, 9]])
+                ->andWhere(['not in', 'blocTypeId', [$heroBlocTypeId, $contactBlocTypeId]])
                 ->all();
 
             $mailContact = Yii::createObject(MailContact::class);
@@ -205,7 +212,7 @@ class CmsController extends BlackcubeController
                             'element' => $this->element,
                             'hero' => $hero,
                             'contact' => $contact,
-                            'blocs' => CmsHelper::groupBlocs($blocs, [6]),
+                            'blocs' => CmsHelper::groupBlocs($blocs, [$featureBlocTypeId]),
                         ]);
                 }
             }
@@ -214,7 +221,7 @@ class CmsController extends BlackcubeController
                 'element' => $this->element,
                 'hero' => $hero,
                 'contact' => $contact,
-                'blocs' => CmsHelper::groupBlocs($blocs, [6]),
+                'blocs' => CmsHelper::groupBlocs($blocs, [$featureBlocTypeId]),
                 'mailContact' => $mailContact,
             ]);
         } catch (Exception $e) {

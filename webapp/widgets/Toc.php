@@ -12,6 +12,7 @@
 
 namespace webapp\widgets;
 
+use app\helpers\Parameters;
 use yii\base\Widget;
 use Yii;
 
@@ -34,7 +35,8 @@ class Toc extends Widget
     {
         Yii::debug('Trace: '.__METHOD__, __METHOD__);
 
-        $titleQuery = $this->element->getBlocs()->andWhere(['blocTypeId' => 2]);
+        $titleBlocTypeId = Parameters::get('BLOC', 'TITLE');
+        $titleQuery = $this->element->getBlocs()->andWhere(['blocTypeId' => $titleBlocTypeId]);
         $links = [];
 
         foreach($titleQuery->each() as $titleBloc) {
@@ -50,11 +52,13 @@ class Toc extends Widget
                     $level = 4;
                     break;
             }
-            $links[] = [
-                'title' => $this->cleanTitle($titleBloc->title),
-                'id' => 'title-'.$titleBloc->id,
-                'level' => $level
-            ];
+            if($level !== null) {
+                $links[] = [
+                    'title' => $this->cleanTitle($titleBloc->title),
+                    'id' => 'title-' . $titleBloc->id,
+                    'level' => $level
+                ];
+            }
         }
         return $this->render('toc', [
             'links' => $links

@@ -12,6 +12,7 @@
 
 namespace webapp\widgets;
 
+use app\helpers\Parameters;
 use blackcube\core\models\Composite;
 use yii\base\Widget;
 use Yii;
@@ -35,7 +36,10 @@ class Navigation extends Widget
     {
         Yii::debug('Trace: '.__METHOD__, __METHOD__);
         if ($this->element instanceof Composite) {
-            $node = $this->element->getNodes()->active()->one();
+            $node = $this->element
+                ->getNodes()
+                ->active()
+                ->one();
             $findNext = false;
             $previous = null;
             $next = null;
@@ -52,9 +56,14 @@ class Navigation extends Widget
                 }
             }
             $previousRoute = $previous !== null ? $previous?->getRoute() : null;
-            $previousTitle = $previous?->getBlocs()->andWhere(['blocTypeId' => 1])->one()?->title ?? null;
+            $heroBlocTypeId = Parameters::get('BLOC', 'HERO');
+            $previousTitle = $previous?->getBlocs()
+                ->andWhere(['blocTypeId' => $heroBlocTypeId])
+                ->one()?->title ?? null;
             $nextRoute = $next !== null ? $next?->getRoute() : null;
-            $nextTitle = $next?->getBlocs()->andWhere(['blocTypeId' => 1])->one()?->title ?? null;
+            $nextTitle = $next?->getBlocs()
+                ->andWhere(['blocTypeId' => $heroBlocTypeId])
+                ->one()?->title ?? null;
         }
         return $this->render('navigation', [
                 'previousRoute' => $previousRoute,

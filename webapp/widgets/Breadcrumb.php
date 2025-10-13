@@ -12,6 +12,7 @@
 
 namespace webapp\widgets;
 
+use app\helpers\Parameters;
 use blackcube\core\models\Composite;
 use yii\base\Widget;
 use Yii;
@@ -43,8 +44,9 @@ class Breadcrumb extends Widget
             ->all();
         $nodes[] = $baseNode;
         $breadcrumb = [];
+        $heroBlocTypeId = Parameters::get('BLOC', 'HERO');
         foreach ($nodes as $node) {
-            $hero = $node->getBlocs()->andWhere(['blocTypeId' => 1])->one();
+            $hero = $node->getBlocs()->andWhere(['blocTypeId' => $heroBlocTypeId])->one();
             $title = $hero?->title ?? $node->name;
             if ($hero!==null && $hero->hasAttribute('breadcrumbTitle') && !empty($hero->breadcrumbTitle)) {
                 $title = $hero->breadcrumbTitle;
