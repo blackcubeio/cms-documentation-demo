@@ -45,8 +45,12 @@ class Breadcrumb extends Widget
         $breadcrumb = [];
         foreach ($nodes as $node) {
             $hero = $node->getBlocs()->andWhere(['blocTypeId' => 1])->one();
+            $title = $hero?->title ?? $node->name;
+            if ($hero!==null && $hero->hasAttribute('breadcrumbTitle') && !empty($hero->breadcrumbTitle)) {
+                $title = $hero->breadcrumbTitle;
+            }
             $breadcrumb[] = [
-                'title' => $hero?->title ?? $node->name,
+                'title' => $title,
                 'route' => $node->getRoute(),
             ];
         }
