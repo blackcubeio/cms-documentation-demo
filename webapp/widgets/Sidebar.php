@@ -48,6 +48,9 @@ class Sidebar extends Widget
         }
         $topNode = $node?->getParents()->active()->andWhere(['level' => 2])->one();
         $nodeList = $topNode?->getChildren()->active()->all();
+        if ($nodeList === null) {
+            return '';
+        }
         $menuList = [];
         foreach($nodeList as $childNode) {
             $menu = [
