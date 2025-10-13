@@ -48,6 +48,7 @@ if (isset($title) && $title !== null) {
         <!-- Content Blocks -->
         <article class="prose prose-lg max-w-none">
             <?php echo widgets\Blocs::widget([
+                    'type' => 'documentation',
                     'blocs' => $blocs
             ]); ?>
         </article>
