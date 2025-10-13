@@ -10,7 +10,7 @@
  * @link https://blackcube.io
  *
  * @var $this yii\web\View
- * @var $nodes blackcube\core\models\Node[]
+ * @var $breadcrumb array
  */
 
 use yii\helpers\Html;
@@ -18,9 +18,19 @@ use yii\helpers\Url;
 ?>
 <!-- Breadcrumb -->
 <nav class="text-sm text-gray-500 mb-6">
-    <a href="/" class="hover:text-primary transition">Accueil</a>
-    <span class="mx-2">/</span>
-    <a href="/documentation" class="hover:text-primary transition">Documentation</a>
-    <span class="mx-2">/</span>
-    <span class="text-gray-900">Installation</span>
+    <?php foreach($breadcrumb as $i => $item): ?>
+        <?php if (isset($item['route'])): ?>
+            <?php echo Html::a(Html::encode($item['title']), Url::to([$item['route']]), [
+                'class' => 'hover:text-primary transition'
+            ]); ?>
+        <?php else: ?>
+            <span class="text-gray-900">
+                <?php echo Html::encode($item['title']); ?>
+            </span>
+        <?php endif; ?>
+        <?php if ($i < count($breadcrumb) - 1): ?>
+            <span class="mx-2">/</span>
+        <?php endif; ?>
+    <?php endforeach; ?>
+
 </nav>

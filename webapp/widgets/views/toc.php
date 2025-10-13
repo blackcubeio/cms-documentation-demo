@@ -20,7 +20,9 @@ use yii\helpers\Url;
 <?php if (!empty($links)) :?>
 <aside class="hidden xl:block w-64 border-l border-gray-200 bg-gray-50 min-h-screen sticky top-16 overflow-y-auto">
     <nav class="p-6">
-        <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">Sur cette page</h3>
+        <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">
+            <?php echo Yii::t('app', 'On this page'); ?>
+        </h3>
         <ul class="space-y-3 text-sm">
             <?php foreach($links as $link) : ?>
             <?php if ($link['level'] <= 2): ?>

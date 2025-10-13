@@ -12,6 +12,7 @@
 
 namespace webapp\widgets;
 
+use blackcube\core\models\Composite;
 use yii\base\Widget;
 use Yii;
 
@@ -34,10 +35,25 @@ class Breadcrumb extends Widget
     {
         Yii::debug('Trace: '.__METHOD__, __METHOD__);
 
-        // $nodes = $this->element->getNodes()->oone()->getParents()->andWhere(['>', 'level', 1])->all();
+        $baseNode = $this->element->getNodes()
+            ->one();
+        $nodes = $baseNode
+            ->getParents()
+            ->andWhere(['>', 'level', 1])
+            ->all();
+        $nodes[] = $baseNode;
+        $breadcrumb = [];
+        foreach ($nodes as $node) {
+            $hero = $node->getBlocs()->andWhere(['blocTypeId' => 1])->one();
+            $breadcrumb[] = [
+                'title' => $hero?->title ?? $node->name,
+                'route' => $node->getRoute(),
+            ];
+        }
 
         return $this->render('breadcrumb', [
-            // 'nodes' => $nodes,
+            'breadcrumb' => $breadcrumb,
+
         ]);
     }
 }

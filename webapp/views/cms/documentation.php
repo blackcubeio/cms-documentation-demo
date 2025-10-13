@@ -35,7 +35,9 @@ if (isset($title) && $title !== null) {
     <!-- Main Content -->
     <main class="flex-1 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
-        <?php echo widgets\Breadcrumb::widget([]); ?>
+        <?php echo widgets\Breadcrumb::widget([
+                'element' => $element
+        ]); ?>
 
         <?php echo widgets\BlocHero::widget([
                 'type' => 'documentation',

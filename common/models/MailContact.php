@@ -24,8 +24,8 @@ class MailContact extends Model
     {
         return [
             'email' => \Yii::t('app', 'Email'),
-            'name' => \Yii::t('app','Nom'),
-            'subject' => \Yii::t('app','Sujet'),
+            'name' => \Yii::t('app','Name'),
+            'subject' => \Yii::t('app','Subject'),
             'message' => \Yii::t('app','Message'),
         ];
     }
@@ -33,10 +33,10 @@ class MailContact extends Model
     public function attributeHints()
     {
         return [
-            'email' => \Yii::t('app', 'jean.dupont@example.com'),
-            'name' => \Yii::t('app','Jean Dupont'),
-            'subject' => \Yii::t('app','Question sur ...'),
-            'message' => \Yii::t('app','Décrivez votre demande...'),
+            'email' => \Yii::t('app', 'john.doe@example.com'),
+            'name' => \Yii::t('app','John Doe'),
+            'subject' => \Yii::t('app','Question about ...'),
+            'message' => \Yii::t('app','Describe your request...'),
         ];
     }
 }
