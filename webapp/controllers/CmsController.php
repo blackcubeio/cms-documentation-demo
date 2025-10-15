@@ -176,7 +176,7 @@ class CmsController extends BlackcubeController
             Yii::debug('Trace :'.__METHOD__, __METHOD__);
             Yii::$app->language = $this->element->languageId;
             $heroBlocTypeId = Parameters::get('BLOC', 'HERO');
-            $contactBlocTypeId = Parameters::get('BLOC', 'HERO');
+            $contactBlocTypeId = Parameters::get('BLOC', 'CONTACT');
             $featureBlocTypeId = Parameters::get('BLOC', 'FEATURE');
             $hero = $this->element->getBlocs()
                 ->andWhere(['blocTypeId' => $heroBlocTypeId])
