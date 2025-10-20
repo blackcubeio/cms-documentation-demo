@@ -2,6 +2,11 @@ Blackcube Documentation - CHANGELOG
 ===================================
 
 
+Release 1.1.2 October, 20th 2025 <pgaultier@gmail.com>
+------------------------------------------------------
+
+* Fix: hotfix for broke bloc attr
+
 Release 1.1.0 October, 20th 2025 <pgaultier@gmail.com>
 ------------------------------------------------------
 
