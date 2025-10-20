@@ -16,7 +16,7 @@
 use yii\helpers\Html;
 use yii\helpers\Url;
 
-$code = $bloc->hasAttribute('title') ? $bloc->code : '';
+$code = $bloc->hasAttribute('code') ? $bloc->code : '';
 $code = str_replace(['<', '>'], ['&lt;', '&gt;'], $code);
 ?>
 <!-- bloc_code -->
