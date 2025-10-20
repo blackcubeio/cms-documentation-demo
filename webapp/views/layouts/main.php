@@ -17,11 +17,13 @@
 use webapp\assets\FaviconAsset;
 use webapp\assets\TarteAuCitronAsset;
 use webapp\assets\StaticAsset;
-use webapp\assets\WebpackAsset;
+use webapp\assets\TarteAuCitronMatomoAsset;use webapp\assets\WebpackAsset;
 use yii\helpers\Html;
 
 WebpackAsset::register($this);
 FaviconAsset::register($this);
+TarteAuCitronAsset::register($this);
+TarteAuCitronMatomoAsset::register($this);
 
 $this->beginPage(); ?><!DOCTYPE html>
     <?php echo Html::beginTag('html', [
