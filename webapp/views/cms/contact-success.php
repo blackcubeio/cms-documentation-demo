@@ -44,10 +44,10 @@ if (isset($title) && $title !== null) {
             <div class="lg:col-span-3">
                 <div class="bg-white rounded-lg shadow-md p-8">
                     <h2 class="text-2xl font-bold text-accent mb-6">
-                        <?php echo Html::encode($contact->successTitle); ?>
+                        <?php echo $contact->hasAttribute('successTitle') ? Html::encode($contact->successTitle) : ''; ?>
                     </h2>
 
-                    <?php echo Quill::cleanHtml($contact->success); ?>
+                    <?php echo $contact->hasAttribute('success') ? Quill::cleanHtml($contact->success) : ''; ?>
                 </div>
             </div>
 

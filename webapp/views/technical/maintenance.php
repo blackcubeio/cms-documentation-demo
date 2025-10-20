@@ -27,7 +27,12 @@ $baseUrl = \webapp\assets\StaticAsset::register($this)->baseUrl;
         <div class="grid gap-8 sm:grid-cols-2">
             <!-- content - start -->
             <div class="flex flex-col items-center justify-center sm:items-start md:py-24 lg:py-32">
-                <h1 class="text-4xl font-bold text-primary mb-5">Maintenance</h1>
+                <h1 class="text-4xl font-bold text-primary mb-5">
+                    Maintenance
+                </h1>
+                <p class="text-gray-txt mb-5">
+                    Our teams are working hard to improve your experience. We will be back very soon.
+                </p>
                 <p class="text-gray-txt mb-5">
                     Nos équipes travaillent d'arrache-pied pour améliorer votre expérience. Nous serons de retour très bientôt.
                 </p>

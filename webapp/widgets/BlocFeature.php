@@ -37,11 +37,11 @@ class BlocFeature extends Widget
         Yii::debug('Trace: '.__METHOD__, __METHOD__);
         $icon = false;
         $cacheKey = null;
-        if (Yii::$app->cache !== null) {
+        if (Yii::$app->cache !== null && $this->bloc->hasAttribute('icon')) {
             $cacheKey = sha1('BlocFeature:'.$this->bloc->icon);
             $icon = Yii::$app->cache->get($cacheKey);
         }
-        if ($icon === false) {
+        if ($icon === false && $this->bloc->hasAttribute('icon')) {
             $cacheFile = Yii::getAlias('@webroot'.Html::cacheFile($this->bloc->icon));
             $icon = file_get_contents($cacheFile);
             $icon = preg_replace('/<svg /', '<svg class="w-6 h-6 text-primary" ', $icon);

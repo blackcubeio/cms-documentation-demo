@@ -24,9 +24,9 @@ use yii\helpers\Url;
         <?php echo $icon; ?>
     </div>
     <h3 class="text-xl font-semibold mb-3 text-accent">
-        <?php echo Html::encode($bloc->title); ?>
+        <?php echo $bloc->hasAttribute('title') ? Html::encode($bloc->title) : ''; ?>
     </h3>
     <div class="text-gray-600 leading-relaxed">
-        <?php echo Quill::cleanHtml($bloc->description); ?>
+        <?php echo $bloc->hasAttribute('description') ? Quill::cleanHtml($bloc->description) : ''; ?>
     </div>
 </div>
