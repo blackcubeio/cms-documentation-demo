@@ -22,6 +22,7 @@ use yii\helpers\Html;
 
 WebpackAsset::register($this);
 FaviconAsset::register($this);
+TarteAuCitronAsset::register($this);
 TarteAuCitronMatomoAsset::register($this);
 
 $this->beginPage(); ?><!DOCTYPE html>
