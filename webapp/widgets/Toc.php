@@ -36,25 +36,30 @@ class Toc extends Widget
         Yii::debug('Trace: '.__METHOD__, __METHOD__);
 
         $titleBlocTypeId = Parameters::get('BLOC', 'TITLE');
-        $titleQuery = $this->element->getBlocs()->andWhere(['blocTypeId' => $titleBlocTypeId]);
+        $titleQuery = $this->element
+            ->getBlocs()
+            ->andWhere(['blocTypeId' => $titleBlocTypeId]);
         $links = [];
 
         foreach($titleQuery->each() as $titleBloc) {
             $level = null;
-            switch($titleBloc->hn) {
-                case 'h2':
-                    $level = 2;
-                    break;
-                case 'h3':
-                    $level = 3;
-                    break;
-                case 'h4':
-                    $level = 4;
-                    break;
+            if ($this->bloc->hasAttribute('hn')) {
+                switch ($titleBloc->hn) {
+                    case 'h2':
+                        $level = 2;
+                        break;
+                    case 'h3':
+                        $level = 3;
+                        break;
+                    case 'h4':
+                        $level = 4;
+                        break;
+                }
             }
             if($level !== null) {
+                $title = $titleBloc->hasAttribute('title') ? $titleBloc->title : '';
                 $links[] = [
-                    'title' => $this->cleanTitle($titleBloc->title),
+                    'title' => $this->cleanTitle($title),
                     'id' => 'title-' . $titleBloc->id,
                     'level' => $level
                 ];

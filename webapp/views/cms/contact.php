@@ -44,7 +44,7 @@ if (isset($title) && $title !== null) {
             <div class="lg:col-span-3">
                 <div class="bg-white rounded-lg shadow-md p-8">
                     <h2 class="text-2xl font-bold text-accent mb-6">
-                        <?php echo Html::encode($contact->title); ?>
+                        <?php echo $contact->hasAttribute('title') ? Html::encode($contact->title) : ''; ?>
                     </h2>
 
                     <?php echo Html::beginForm('', 'post', [

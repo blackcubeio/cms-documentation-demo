@@ -13,27 +13,12 @@
 namespace webapp\controllers;
 
 
-use app\components\Mattermost;
-use app\components\Telegram;
 use app\helpers\CmsHelper;
-use app\models\Contact;
 use app\models\MailContact;
-use blackcube\core\components\RouteEncoder;
-use blackcube\core\helpers\QueryCache;
 use app\helpers\Parameters;
-use blackcube\core\models\Bloc;
-use blackcube\core\models\Composite;
-use blackcube\core\models\Node;
 use blackcube\core\web\helpers\Element as ElementHelper;
 use blackcube\core\web\controllers\BlackcubeController;
-use blackcube\core\web\controllers\BlackcubeControllerEvent;
-use Gnello\Mattermost\Driver;
-use webapp\actions\AssetFileAction;
-use webapp\actions\CacheFileAction;
 use webapp\behaviors\HrefLangBehavior;
-use webapp\behaviors\JsonLdBehavior;
-use webapp\behaviors\SeoHomeBehavior;
-use webapp\helpers\Caching;
 use Yii;
 use Exception;
 use yii\helpers\Json;
@@ -118,18 +103,26 @@ class CmsController extends BlackcubeController
             Yii::debug('Trace :'.__METHOD__, __METHOD__);
             Yii::$app->language = $this->element->languageId;
             $heroBlocTypeId = Parameters::get('BLOC', 'HERO');
-            $hero = $this->element->getBlocs()
-                ->andWhere(['blocTypeId' => $heroBlocTypeId])
-                ->one();
-            $blocs = $this->element->getBlocs()
-                ->andWhere(['!=', 'blocTypeId', $heroBlocTypeId])
-                ->all();
-
             $featureBlocTypeId = Parameters::get('BLOC', 'FEATURE');
+            $hero = ElementHelper::getFirstWithType($this->element, $heroBlocTypeId);
+            /**
+             * similar to
+             * $hero = $this->element->getBlocs()
+             *    ->andWhere(['blocTypeId' => $heroBlocTypeId])
+             *    ->one();
+             **/
+            $blocs = ElementHelper::getExceptTypes($this->element, [$heroBlocTypeId]);
+            /**
+             * similar to
+             * $blocs = $this->element->getBlocs()
+             *     ->andWhere(['!=', 'blocTypeId', $heroBlocTypeId])
+             *     ->all();
+             **/
+            $groupedBlocs = CmsHelper::groupBlocs($blocs, [$featureBlocTypeId]);
             return $this->render('home', [
                 'element' => $this->element,
                 'hero' => $hero,
-                'blocs' => CmsHelper::groupBlocs($blocs, [$featureBlocTypeId]),
+                'blocs' => $groupedBlocs,
             ]);
         } catch (Exception $e) {
             Yii::error($e->getMessage(), __METHOD__);
@@ -147,18 +140,14 @@ class CmsController extends BlackcubeController
             Yii::debug('Trace :'.__METHOD__, __METHOD__);
             Yii::$app->language = $this->element->languageId;
             $heroBlocTypeId = Parameters::get('BLOC', 'HERO');
-            $hero = $this->element->getBlocs()
-                ->andWhere(['blocTypeId' => $heroBlocTypeId])
-                ->one();
-            $blocs = $this->element->getBlocs()
-                ->andWhere(['!=', 'blocTypeId', $heroBlocTypeId])
-                ->all();
-
             $featureBlocTypeId = Parameters::get('BLOC', 'FEATURE');
+            $hero = ElementHelper::getFirstWithType($this->element, $heroBlocTypeId);
+            $blocs = ElementHelper::getExceptTypes($this->element, [$heroBlocTypeId]);
+            $groupedBlocs = CmsHelper::groupBlocs($blocs, [$featureBlocTypeId]);
             return $this->render('documentation', [
                 'element' => $this->element,
                 'hero' => $hero,
-                'blocs' => CmsHelper::groupBlocs($blocs, [$featureBlocTypeId]),
+                'blocs' => $groupedBlocs,
             ]);
         } catch (Exception $e) {
             Yii::error($e->getMessage(), __METHOD__);
@@ -178,17 +167,11 @@ class CmsController extends BlackcubeController
             $heroBlocTypeId = Parameters::get('BLOC', 'HERO');
             $contactBlocTypeId = Parameters::get('BLOC', 'CONTACT');
             $featureBlocTypeId = Parameters::get('BLOC', 'FEATURE');
-            $hero = $this->element->getBlocs()
-                ->andWhere(['blocTypeId' => $heroBlocTypeId])
-                ->one();
-            $contact = $this->element->getBlocs()
-                ->andWhere(['blocTypeId' => $contactBlocTypeId])
-                ->one();
-            $blocs = $this->element->getBlocs()
-                ->andWhere(['not in', 'blocTypeId', [$heroBlocTypeId, $contactBlocTypeId]])
-                ->all();
-
+            $hero = ElementHelper::getFirstWithType($this->element, $heroBlocTypeId);
+            $contact = ElementHelper::getFirstWithType($this->element, $contactBlocTypeId);
+            $blocs = ElementHelper::getExceptTypes($this->element, [$heroBlocTypeId, $contactBlocTypeId]);
             $mailContact = Yii::createObject(MailContact::class);
+            $groupedBlocs = CmsHelper::groupBlocs($blocs, [$featureBlocTypeId]);
             if (Yii::$app->request->isPost) {
                 $mailContact->load(Yii::$app->request->bodyParams);
                 if ($mailContact->validate()) {
@@ -200,7 +183,7 @@ class CmsController extends BlackcubeController
                     $from = getstrenv('MAILJET_FROM');
                     $to = getstrenv('MAILJET_TO');
 
-                    $data = Yii::$app->mailer
+                    $mailSent = Yii::$app->mailer
                         ->compose()
                         ->setFrom($from)
                         ->setTo($to)
@@ -212,7 +195,7 @@ class CmsController extends BlackcubeController
                             'element' => $this->element,
                             'hero' => $hero,
                             'contact' => $contact,
-                            'blocs' => CmsHelper::groupBlocs($blocs, [$featureBlocTypeId]),
+                            'blocs' => $groupedBlocs,
                         ]);
                 }
             }
@@ -221,7 +204,7 @@ class CmsController extends BlackcubeController
                 'element' => $this->element,
                 'hero' => $hero,
                 'contact' => $contact,
-                'blocs' => CmsHelper::groupBlocs($blocs, [$featureBlocTypeId]),
+                'blocs' => $groupedBlocs,
                 'mailContact' => $mailContact,
             ]);
         } catch (Exception $e) {

@@ -16,13 +16,13 @@
 use yii\helpers\Html;
 use yii\helpers\Url;
 
-
-$code = str_replace(['<', '>'], ['&lt;', '&gt;'], $bloc?->code??'');
+$code = $bloc->hasAttribute('title') ? $bloc->code : '';
+$code = str_replace(['<', '>'], ['&lt;', '&gt;'], $code);
 ?>
 <!-- bloc_code -->
 <?php echo Html::beginTag('div', [
         'class' => 'relative bg-gray-900 rounded-lg p-6 mb-8 overflow-x-auto',
-        'code-highlight' => $bloc?->language
+        'code-highlight' => $bloc->hasAttribute('language') ? $bloc->language : ''
 ]); ?>
     <button class="absolute top-4 right-4 text-sm text-gray-400 hover:text-white transition cursor-pointer">
         <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
