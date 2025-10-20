@@ -35,7 +35,7 @@ class Header extends Widget
     public function run()
     {
         Yii::debug('Trace: '.__METHOD__, __METHOD__);
-        $language = $this->element->languageId ?? Yii::$app->language;
+        $language = $this->element?->languageId ?? Yii::$app->language;
         $homes = Node::find()
             ->andWhere([
                 'level' => 2,
@@ -56,7 +56,7 @@ class Header extends Widget
             ->andWhere(['blocTypeId' => 1])
             ->one();
         $altLanguage = ($language === 'fr') ? 'en' : 'fr';
-        $route = $this->element->getRoute();
+        $route = $this->element?->getRoute();
         $altRoute = $hero?->lang;
         if ($altRoute === null || empty($altRoute)) {
             $altRoute = $homeAlternateRoute;

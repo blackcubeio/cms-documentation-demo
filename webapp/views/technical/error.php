@@ -27,7 +27,13 @@ $baseUrl = \webapp\assets\StaticAsset::register($this)->baseUrl;
             <div class="grid gap-8 sm:grid-cols-2">
                 <!-- content - start -->
                 <div class="flex flex-col items-center justify-center sm:items-start md:py-24 lg:py-32">
-                    <h1 class="text-4xl font-bold text-primary mb-5">Une erreur est survenue</h1>
+                    <h1 class="text-4xl font-bold text-primary mb-5">
+                        An error has occurred<br/>
+                        Une erreur est survenue
+                    </h1>
+                    <p class="text-gray-txt mb-5">
+                        Sorry, an error has occurred. Please try again later.
+                    </p>
                     <p class="text-gray-txt mb-5">
                         Nous sommes désolés, une erreur est survenue. Veuillez réessayer plus tard.
                     </p>

@@ -29,15 +29,17 @@ use yii\helpers\Url;
         </div>
         <div class="ml-4">
             <h3 class="text-lg font-semibold text-accent mb-2">
-                <?php echo Html::encode($bloc->title); ?>
+                <?php echo $bloc->hasAttribute('title') ? Html::encode($bloc->title) : ''; ?>
             </h3>
             <div class="text-gray-600 text-sm mb-3">
-                <?php echo Quill::cleanHtml($bloc->description); ?>
+                <?php echo $bloc->hasAttribute('description') ? Quill::cleanHtml($bloc->description) : ''; ?>
             </div>
+            <?php if ($bloc->hasAttribute('link') && $bloc->hasAttribute('linkRoute') && $bloc->hasAttribute('linkUrl')): ?>
             <?php echo Html::a($bloc->link, (!empty($bloc->linkUrl) ? $bloc->linkUrl : [$bloc->linkRoute]), [
                 'class' => 'text-primary hover:text-primary-600 font-medium text-sm transition inline-flex items-center',
                 'target' => !empty($bloc->linkUrl) ? '_blank' : null,
             ]); ?>
+            <?php endif; ?>
         </div>
     </div>
 </div>
