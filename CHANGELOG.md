@@ -1,6 +1,11 @@
 Blackcube Documentation - CHANGELOG 
 ===================================
 
+Release 1.1.4 October, 20th 2025 <pgaultier@gmail.com>
+------------------------------------------------------
+
+* Fix: broken attribute for code
+
 Release 1.1.3 October, 20th 2025 <pgaultier@gmail.com>
 ------------------------------------------------------
 
