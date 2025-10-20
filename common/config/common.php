@@ -16,6 +16,8 @@ use blackcube\core\actions\SitemapAction;
 use blackcube\core\components\Flysystem;
 use blackcube\core\components\FlysystemLocal;
 use blackcube\core\components\FlysystemAwsS3;
+use webapp\assets\TarteAuCitronAsset;
+use webapp\assets\TarteAuCitronMatomoAsset;
 use yii\db\Connection;
 use yii\caching\DummyCache;
 use yii\caching\DbCache;
@@ -48,6 +50,15 @@ $config = [
             'sitemap.xml' => [
                 'class' => SitemapAction::class,
                 // 'additionalSitemapAlias' => '@app/config/sitemap.xml',
+            ],
+            TarteAuCitronAsset::class => [
+                'class' => TarteAuCitronAsset::class,
+            ],
+            TarteAuCitronMatomoAsset::class => [
+                'class' => TarteAuCitronMatomoAsset::class,
+                'enabled' => getboolenv('MATOMO_ENABLED'),
+                'url' => getstrenv('MATOMO_URL'),
+                'siteId' => getintenv('MATOMO_SITE_ID'),
             ],
         ],
         'singletons' => [
