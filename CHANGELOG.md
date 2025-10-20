@@ -1,6 +1,10 @@
 Blackcube Documentation - CHANGELOG 
 ===================================
 
+Release 1.1.3 October, 20th 2025 <pgaultier@gmail.com>
+------------------------------------------------------
+
+* Enh: multiple cleanup and improvements
 
 Release 1.1.2 October, 20th 2025 <pgaultier@gmail.com>
 ------------------------------------------------------
