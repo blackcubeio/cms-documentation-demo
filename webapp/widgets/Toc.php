@@ -43,7 +43,7 @@ class Toc extends Widget
 
         foreach($titleQuery->each() as $titleBloc) {
             $level = null;
-            if ($this->bloc->hasAttribute('hn')) {
+            if ($titleBloc->hasAttribute('hn')) {
                 switch ($titleBloc->hn) {
                     case 'h2':
                         $level = 2;
